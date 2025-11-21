@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>薬膳単語カード</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="progress-container">
+            <div id="daily-count">今日の学習回数：0回</div>
+            <div id="known-unknown-count">わかる：0回 / わからない：0回</div>
+        </header>
+
+        <main class="card-container">
+            <div id="card">
+                <div class="card-front">
+                    <h2 id="term"></h2>
+                </div>
+                <div class="card-back hidden">
+                    <p class="reading-title">〈読み方〉</p>
+                    <p id="reading"></p>
+                    <p class="definition-title">〈意味〉</p>
+                    <p id="definition"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="controls-container">
+            <button id="show-answer-btn" class="btn">答えを見る</button>
+            <div id="evaluation-buttons" class="hidden">
+                <button id="known-btn" class="btn">わかる</button>
+                <button id="unknown-btn" class="btn">わからない</button>
+            </div>
+        </footer>
+
+        <div class="system-buttons-container">
+            <button id="restart-btn" class="btn-secondary">最初からやる</button>
+            <button id="reset-btn" class="btn-reset">学習履歴をリセット</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

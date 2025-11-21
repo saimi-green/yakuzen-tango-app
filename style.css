@@ -1,0 +1,204 @@
+@charset "UTF-8";
+
+/* 基本設定 */
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #f5f5f3; /* やわらかいベージュ */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 進捗表示 */
+.progress-container {
+    background-color: #ffffff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    font-size: 0.9rem;
+    color: #6b4f4f; /* ブラウン系 */
+    text-align: center;
+}
+
+#daily-count {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* カード */
+.card-container {
+    perspective: 1000px;
+}
+
+#card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card-front h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #6b4f4f; /* ブラウン系 */
+}
+
+.card-back .reading-title,
+.card-back .definition-title {
+    font-weight: 700;
+    color: #8a9a5b; /* くすみグリーン */
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+.card-back .reading-title:first-child {
+    margin-top: 0;
+}
+
+#reading {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+#definition {
+    font-size: 1rem;
+    line-height: 1.8;
+    white-space: pre-wrap; /* 改行を反映させる */
+    text-align: left;
+}
+
+/* ボタン */
+.controls-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    font-family: 'Noto Sans JP', sans-serif;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#show-answer-btn {
+    background-color: #8a9a5b; /* くすみグリーン */
+    color: white;
+    width: 100%;
+}
+
+#evaluation-buttons {
+    display: flex;
+    width: 100%;
+    gap: 15px;
+}
+
+#unknown-btn {
+    background-color: #a9a9a9; /* 落ち着いたグレー */
+    color: white;
+    flex-grow: 1;
+}
+
+#known-btn {
+    background-color: #9bbf77; /* 少し明るめのグリーン */
+    color: white;
+    flex-grow: 1;
+}
+
+/* システムボタン */
+.system-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    border: 1px solid #dcdcdc;
+    color: #555;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background-color: #e5e5e5;
+}
+
+.btn-reset {
+    background: none;
+    border: 1px solid #c0c0c0;
+    color: #888;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-reset:hover {
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+
+/* ユーティリティ */
+.hidden {
+    display: none !important;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 640px) {
+    body {
+        padding: 15px;
+    }
+
+    .app-container {
+        gap: 15px;
+    }
+
+    .card-front h2 {
+        font-size: 1.8rem;
+    }
+
+    #card {
+        padding: 25px;
+        min-height: 200px;
+    }
+
+    #evaluation-buttons {
+        flex-direction: column;
+    }
+}
